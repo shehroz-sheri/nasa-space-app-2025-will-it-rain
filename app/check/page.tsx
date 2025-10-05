@@ -24,11 +24,6 @@ export default function CheckEvent() {
 
     try {
       const dateTime = `${formData.date}T${formData.time}`;
-console.log("Form data being sent:", {
-  eventName: formData.eventName,
-  location: formData.location,
-  dateTime,
-});
 
       const response = await fetch('/api/predict', {
         method: 'POST',
@@ -47,7 +42,6 @@ console.log("Form data being sent:", {
       }
 
       const data = await response.json();
-      console.log({data})
 
       const params = new URLSearchParams({
         eventName: data.eventName,
@@ -61,7 +55,6 @@ console.log("Form data being sent:", {
 
       router.push(`/results?${params.toString()}`);
     } catch (error) {
-      console.log('Error fetching prediction:', error.message);
       alert('Failed to get weather prediction. Please try again.');
       setIsSubmitting(false);
     }

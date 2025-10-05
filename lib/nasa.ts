@@ -47,12 +47,10 @@ async function fetchNASAData(
   dateTime: string
 ): Promise<{ success: boolean; dataCount: number }> {
   try {
-    console.log("Fetching NASA data for:", {lat, lon, dateTime})
     const username = process.env.EARTHDATA_USERNAME;
     const password = process.env.EARTHDATA_PASSWORD;
 
     if (!username || !password) {
-      console.log('NASA Earthdata credentials not configured');
       return { success: false, dataCount: 0 };
     }
 
@@ -76,17 +74,14 @@ async function fetchNASAData(
     });
 
     if (!response.ok) {
-      console.log(`NASA API returned status: ${response.status}`);
       return { success: false, dataCount: 0 };
     }
 
     const data = await response.json();
-    console.log("NASA Response:", JSON.stringify(data, null, 2));
     const dataCount = data.feed?.entry?.length || 0;
 
     return { success: true, dataCount };
   } catch (error) {
-    console.error('Error fetching NASA data:', error);
     return { success: false, dataCount: 0 };
   }
 }
@@ -111,7 +106,6 @@ export async function getRainPrediction(
   }
 
   const nasaResult = await fetchNASAData(coords.lat, coords.lon, dateTime);
-  console.log({nasaResult})
 
   if (nasaResult.success) {
     return {
